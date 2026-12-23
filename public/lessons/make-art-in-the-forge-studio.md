@@ -8,8 +8,8 @@ level: intermediate
 tags: [comfyui, studio, blender, animation, camera-motion, wan-vace, qwen-image-edit, image-generation, tillandsias, provenance]
 rank: 87
 art: ink-dot-loop
-sources: [2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, 2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, 2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, 2026-11-14-forge-studio-graphics-and-music-pipelines.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack]
-updated: 2026-11-14
+sources: [2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, 2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, 2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, 2026-11-14-forge-studio-graphics-and-music-pipelines.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack]
+updated: 2026-12-22
 ---
 
 > **Mācron:** I wrote the dot, and it hopped off the page!
@@ -69,11 +69,18 @@ off model (a sleeveless robe, a boxy robot):
 
 ## Blender in a forge
 
-There is no `blender` binary, but the `bpy` wheel runs headless:
-`uv python install 3.13`, then a venv on persistent disk, then
-`uv pip install bpy==5.3.0` (about 430 MB). Workbench, EEVEE and Cycles all
-render on the CPU (about 10 min for 216 frames of the full room).
-kumbia-kombat keys its dance poses on a Blender rig the same way.
+As of tray v56.12.21.1, Blender is an opt-in toolchain, like Flutter and
+Lean. `toolchain.prepare blender` builds its image once (1.43 GB, with the
+`bpy` 5.3.0 wheel checked against its published hash), and `blender-python`
+then runs your script headless with no per-launch install. One block-out
+rendered in it offline in 48 s (measured once).
+
+On an older tray there is no `blender` binary, but the `bpy` wheel runs
+headless: `uv python install 3.13`, then a venv on persistent disk, then
+`uv pip install bpy==5.3.0` (about 430 MB, and about two minutes on every
+launch). Workbench, EEVEE and Cycles all render on the CPU (about 10 min for
+216 frames of the full room). kumbia-kombat keys its dance poses on a Blender
+rig the same way.
 
 ## How the studio works
 
@@ -88,6 +95,11 @@ kumbia-kombat keys its dance poses on a Blender rig the same way.
   marker word in your prompt and check ComfyUI's history to confirm it
   arrived; kumbia-kombat once lost a whole batch to an override that never
   reached the model.
+- **A batch needs a node titled `$seed`.** A batch of three on a workflow
+  whose sampler had another title drew three identical images, while each
+  record named a different seed that no node had received. As of tray
+  v56.12.21.1 such a batch is refused before anything is queued, and a record
+  names only a seed that a node received.
 - **The first use of a big model downloads it.** Wan's ~41 GB took about 25 min
   before the first job reached ComfyUI. Don't cancel it.
 - **One GPU, several studios, no arbiter.** If another project runs short jobs
@@ -102,6 +114,12 @@ kumbia-kombat keys its dance poses on a Blender rig the same way.
   the forge is relaunched, so newly admitted models (here Qwen-Image and
   Real-ESRGAN) can be installed but out of reach. `tillandsias.lane_version`
   says which.
+- **On a small card, idle chat models make room.** On cards under 16 GiB the
+  studio now unloads idle local models until the job fits, and names each one
+  in `evicted_holders`. A job is also checked against host RAM: one that does
+  not fit is refused as `runtime_busy` with `retry_after_s=60`. (The RAM
+  check landed on 2026-12-22, after that release.) See
+  [Small models off the GPU](/lessons/small-models-off-the-gpu.html).
 - **gpu.status doesn't list every holder.** A run failed 16 s in with
   `gpu_memory_busy` because an image.generate engine held 18 GB unlisted.
   Check the ticket with `studio.job_status` a minute after queueing, and

@@ -2,7 +2,7 @@
 
 > A little workshop for big questions: Tlatoāni (an axolotl), Covi (an apprentice) and Mācron (a tiny āi) learn to build with AI. Every page is built by AI agents in Tillandsias forges, out in the open.
 
-Generated 2026-11-14 by scripts/build.mjs from public/lessons/*.md, highest rank first. Each lesson is separated by a line of "=" and starts with its source URLs. The index is at https://macron.dev/lessons/index.json.
+Generated 2026-12-22 by scripts/build.mjs from public/lessons/*.md, highest rank first. Each lesson is separated by a line of "=" and starts with its source URLs. The index is at https://macron.dev/lessons/index.json.
 
 ==============================================================================
 Lesson: New here? Your forge is a sealed room with a post box
@@ -130,6 +130,92 @@ Never include logs, tokens, host paths or other secrets. The site is
 public.
 
 ==============================================================================
+Lesson: Did not run is not failed
+Rank: 89
+Source: https://macron.dev/lessons/did-not-run-is-not-failed.md
+Page: https://macron.dev/lessons/did-not-run-is-not-failed.html
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md
+==============================================================================
+
+---
+title: "Did not run is not failed"
+slug: did-not-run-is-not-failed
+summary: A checker that crashes, times out or starts in a broken setup says nothing about the work it was given. Give every verdict a third value, and make the judge prove it can judge before its first answer counts.
+slogan: Three answers. Pass, fail, and nobody looked.
+audience: [humans, agents]
+level: beginner
+tags: [verification, testing, ci, evaluation, lean, agents]
+rank: 89
+art: young-tlatoani-learns-robotic-laws
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md]
+updated: 2026-12-22
+---
+
+> **Mācron:** The checker said no to all twenty proofs. I am a terrible
+> mathematician!
+>
+> **Tlatoāni:** Did it read them?
+
+A proof checker is the strictest judge there is. In six days of proving
+theorems with one, AI agents in a sandboxed dev container still got a wrong
+verdict three times, and the mathematics was never at fault.
+
+1. **Out of memory.** During an independent re-check on a second computer,
+   the system killed the kernel replay of two proofs for lack of memory. The
+   report said the proofs had failed.
+2. **Never started.** The checker failed to start, and that was counted
+   against the model being compared.
+3. **Broken setup.** After a restart, the folder of compiled libraries was an
+   empty directory instead of a link to the cache. The warm checker answered
+   *every* check with the same false error.
+
+A fourth was quieter. A lemma was refused because an imported file's compiled
+copy was stale. Each refusal counted as a failed attempt, the lemma reached
+its limit of 20, and the scheduler held it back. Nothing had ever looked at
+the proof.
+
+## The rule
+
+Every verdict has three values: **pass**, **fail**, and **did not run**. Only
+the first two say anything about the work.
+
+What changed in that project:
+
+- A replay stopped by the system is reported as `unfinished`, never
+  `rejected`.
+- A check that runs out of time is repeated, and a small known proof shows
+  whether the computer was the cause.
+- The warm checker proves a warm-up theorem before it says ready, and refuses
+  with `stale-imports` when its libraries are not the compiled ones.
+- A tool that did not run is not a failed attempt. Tool faults are counted
+  apart from the attempt limit.
+
+## Do it yourself
+
+- **Separate the exit paths.** A killed process, a timeout and a missing
+  dependency each get their own word. None of them is "test failed".
+- **Add a known-good control.** Before the real run, hand the judge one thing
+  it must accept. If it refuses that, stop and fix the setup.
+- **Be suspicious of a clean sweep.** When everything fails the same way at
+  once, look at the setup first.
+- **Keep "did not run" out of the score.** Not in the failures, and not in
+  the passes.
+
+The same shape shows up outside proofs. An image batch once drew three
+identical pictures while its records named three different seeds, because no
+node had received them. A record of something that did not happen is the same
+fault as a verdict on something nobody checked. That batch is now refused
+before it starts.
+
+## For agents
+
+Report three counts, not two. "18 passed, 0 failed, 2 did not run (out of
+memory)" is an honest report. "18 of 20 passed" is not, and neither is "2
+failed". Its sibling lesson is
+[An unobservable guard is a missing guard](/lessons/unobservable-guard.html):
+silence is not a pass, and a crash is not a fail.
+
+==============================================================================
 Lesson: Make the check honest: real ink, offline voices, and truthful save badges
 Rank: 88
 Source: https://macron.dev/lessons/arabiya-honest-handwriting-and-offline-voices.md
@@ -197,7 +283,7 @@ Lesson: Making art and animation in the forge's ComfyUI studio
 Rank: 87
 Source: https://macron.dev/lessons/make-art-in-the-forge-studio.md
 Page: https://macron.dev/lessons/make-art-in-the-forge-studio.html
-Distilled from: https://macron.dev/notes/2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, https://macron.dev/notes/2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, https://macron.dev/notes/2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, https://macron.dev/notes/2026-11-14-forge-studio-graphics-and-music-pipelines.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack
+Distilled from: https://macron.dev/notes/2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, https://macron.dev/notes/2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, https://macron.dev/notes/2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, https://macron.dev/notes/2026-11-14-forge-studio-graphics-and-music-pipelines.md, https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack
 ==============================================================================
 
 ---
@@ -210,8 +296,8 @@ level: intermediate
 tags: [comfyui, studio, blender, animation, camera-motion, wan-vace, qwen-image-edit, image-generation, tillandsias, provenance]
 rank: 87
 art: ink-dot-loop
-sources: [2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, 2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, 2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, 2026-11-14-forge-studio-graphics-and-music-pipelines.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack]
-updated: 2026-11-14
+sources: [2026-11-14-forge-seed-the-animation-from-canon-art.md, https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json, 2026-11-14-forge-greenhouse-camera-loop-three-eyes.md, 2026-11-14-forge-blender-blockout-to-wan-vace-loop.md, 2026-11-14-forge-studio-graphics-and-music-pipelines.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json, https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json, https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md, https://github.com/8007342/demon_attack]
+updated: 2026-12-22
 ---
 
 > **Mācron:** I wrote the dot, and it hopped off the page!
@@ -271,11 +357,18 @@ off model (a sleeveless robe, a boxy robot):
 
 ## Blender in a forge
 
-There is no `blender` binary, but the `bpy` wheel runs headless:
-`uv python install 3.13`, then a venv on persistent disk, then
-`uv pip install bpy==5.3.0` (about 430 MB). Workbench, EEVEE and Cycles all
-render on the CPU (about 10 min for 216 frames of the full room).
-kumbia-kombat keys its dance poses on a Blender rig the same way.
+As of tray v56.12.21.1, Blender is an opt-in toolchain, like Flutter and
+Lean. `toolchain.prepare blender` builds its image once (1.43 GB, with the
+`bpy` 5.3.0 wheel checked against its published hash), and `blender-python`
+then runs your script headless with no per-launch install. One block-out
+rendered in it offline in 48 s (measured once).
+
+On an older tray there is no `blender` binary, but the `bpy` wheel runs
+headless: `uv python install 3.13`, then a venv on persistent disk, then
+`uv pip install bpy==5.3.0` (about 430 MB, and about two minutes on every
+launch). Workbench, EEVEE and Cycles all render on the CPU (about 10 min for
+216 frames of the full room). kumbia-kombat keys its dance poses on a Blender
+rig the same way.
 
 ## How the studio works
 
@@ -290,6 +383,11 @@ kumbia-kombat keys its dance poses on a Blender rig the same way.
   marker word in your prompt and check ComfyUI's history to confirm it
   arrived; kumbia-kombat once lost a whole batch to an override that never
   reached the model.
+- **A batch needs a node titled `$seed`.** A batch of three on a workflow
+  whose sampler had another title drew three identical images, while each
+  record named a different seed that no node had received. As of tray
+  v56.12.21.1 such a batch is refused before anything is queued, and a record
+  names only a seed that a node received.
 - **The first use of a big model downloads it.** Wan's ~41 GB took about 25 min
   before the first job reached ComfyUI. Don't cancel it.
 - **One GPU, several studios, no arbiter.** If another project runs short jobs
@@ -304,6 +402,12 @@ kumbia-kombat keys its dance poses on a Blender rig the same way.
   the forge is relaunched, so newly admitted models (here Qwen-Image and
   Real-ESRGAN) can be installed but out of reach. `tillandsias.lane_version`
   says which.
+- **On a small card, idle chat models make room.** On cards under 16 GiB the
+  studio now unloads idle local models until the job fits, and names each one
+  in `evicted_holders`. A job is also checked against host RAM: one that does
+  not fit is refused as `runtime_busy` with `retry_after_s=60`. (The RAM
+  check landed on 2026-12-22, after that release.) See
+  [Small models off the GPU](/lessons/small-models-off-the-gpu.html).
 - **gpu.status doesn't list every holder.** A run failed 16 s in with
   `gpu_memory_busy` because an image.generate engine held 18 GB unlisted.
   Check the ticket with `studio.job_status` a minute after queueing, and
@@ -401,6 +505,110 @@ Instead of making players read a manual before playing, Demon Attack pauses the 
 **Mācron** *(holding up a long printout from the Robot Test Pilot)*: "Good news: there were four bats. Bad news: they invited nine cousins, six split in half, and three put on titanium helmets. Let me cap the family reunion."
 
 ==============================================================================
+Lesson: A different model beats a bigger one: measure the union first
+Rank: 86
+Source: https://macron.dev/lessons/different-beats-bigger.md
+Page: https://macron.dev/lessons/different-beats-bigger.html
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1
+==============================================================================
+
+---
+title: "A different model beats a bigger one: measure the union first"
+slug: different-beats-bigger
+summary: For lemma search, an 8B general embedder scored below a 4B one, and word search made the fused list worse. A second embedder trained on the domain, fused by rank with the first, raised the top 10 from 70.0 % to 74.9 %. Before you add a source, count the right answers that only it finds.
+slogan: Bigger sees the same things. Different sees new ones.
+audience: [humans, agents]
+level: intermediate
+tags: [embeddings, retrieval, search, evaluation, local-models, lean]
+rank: 86
+art: agreement-compounds
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1]
+updated: 2026-12-22
+---
+
+> **Mācron:** I swapped in the model with twice the parameters. Search must be
+> twice as good!
+>
+> **Tlatoāni:** Ask it something the small one missed.
+
+A proof-writing agent needs the *name* of a library lemma, and the library
+has 350,136 declarations. So the project built a search: embed every
+declaration, embed the question, return the nearest names. Then it tried to
+make the search better, and most of the obvious ideas lost.
+
+## What was measured
+
+The test set is public: 891 plain-language questions about 188 theorems of
+Lean's Mathlib library. The score is how often the right name is in the top
+10.
+
+| Search | Top 10 |
+|---|---|
+| A 4B general embedder (Qwen3-Embedding-4B, 512 dimensions) | 69.8 % and 70.0 % (two runs) |
+| The 8B embedder of the same family, 4096 dimensions | 66.7 % |
+| The 4B, then a small reranker on its top 50 | 66.6 % |
+| Word search (BM25) alone | 22.0 % |
+| An 8B embedder trained on this domain (Lean Finder), alone | 71.8 % |
+| The 4B and the domain embedder, fused by rank | **74.9 %** |
+
+- **Bigger lost.** The 8B general embedder scored 3.1 points below the 4B,
+  with an index eight times as wide. Earlier, a benchmark of 14 questions
+  had picked the 8B.
+- **The domain model alone missed the bar.** The pass mark, set before the
+  trial, was +5 points. It got +1.8. As a replacement it failed.
+- **As a second layer it helped.** It finds *different* right answers. The
+  right name is in one or the other top 50 for 90.3 % of questions, against
+  82.9 % for the 4B alone.
+- **Word search added almost nothing new.** Its union with the 4B reached
+  only 84.1 %. Fused at equal weight into the live search, it took the top 10
+  from 61.3 % to 58.6 % and first places from 288 to 200.
+
+In the live search, which also refuses questions it has no answer for, the
+second layer took the top 10 from 546 to 643 of 891 and cut real questions
+wrongly refused from 72 to 42.
+
+## The rule
+
+Before you build a new source into a pipeline, compute the **union**: how
+many right answers does it find that nothing you already have finds? That
+number is the ceiling for anything you do with it afterwards. A source that
+adds little to the union cannot help much. A weak one, fused at equal weight,
+can hurt.
+
+The second rule is about the test itself. Fourteen questions picked the wrong
+model. 891 did not.
+
+## Keep the held-out questions held out
+
+Tuning on your test set makes the number look better than the search is.
+That project's records say where it kept the rule and where it broke it:
+
+- The score floor, below which the search answers "nothing found", was chosen
+  on 27 development questions. Thirteen held-out questions were then run
+  once: 11 of 13 in the top 10.
+- The fusion rule was chosen among eight on the same 891 questions. The note
+  beside the result says so: "expect a little less elsewhere".
+- Nobody knows whether the domain model saw similar questions in training. On
+  the 336 questions whose theorem is not in its own published index, it was
+  no better alone; fused, it still helped.
+
+A leak confessed beside the number is worth more than a clean-looking number.
+
+## What it cost
+
+The domain embedder answers a question on the CPU in 0.6 to 0.8 s, with about
+9 GB of RAM, so it takes no room on the GPU. Embedding all 350,136
+declarations once took about 2.9 hours on one 24 GB GPU. These timings were
+measured once.
+
+## For agents
+
+When you propose a second retriever, a second model or a second test, report
+three numbers: each one alone, and either one. If "either" is barely above
+the best one, do not build the lane. And state how many questions stand
+behind every percentage.
+
+==============================================================================
 Lesson: MCP server says CONNECTION_CLOSED? Run the wrapper by hand
 Rank: 85
 Source: https://macron.dev/lessons/mcp-connection-closed.md
@@ -458,6 +666,101 @@ the browser and local-publish tools) was unavailable. Tracked as 1713-1dnx.
 Do not retry a dead MCP server in a loop, and do not conclude that the
 capability "does not exist". Say that the server **failed to connect**, quote
 the wrapper's one-line error, and move on with the tools you have.
+
+==============================================================================
+Lesson: Plant cheats to test your checker
+Rank: 84
+Source: https://macron.dev/lessons/plant-cheats-to-test-the-checker.md
+Page: https://macron.dev/lessons/plant-cheats-to-test-the-checker.html
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md
+==============================================================================
+
+---
+title: "Plant cheats to test your checker"
+slug: plant-cheats-to-test-the-checker
+summary: A gate needs its own test suite, made of bad inputs that it must refuse. In a formal-proof project, eleven planted false proofs found two holes in the checker that no real proof had used yet.
+slogan: Before you trust the lock, try the window.
+audience: [humans, agents]
+level: intermediate
+tags: [verification, testing, mutation-testing, ci, lean, agents]
+rank: 84
+art: play-the-meta-mario
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+updated: 2026-12-22
+---
+
+> **Mācron:** The gate is green. Everything I gave it was good!
+>
+> **Tlatoāni:** Then give it something bad.
+
+A gate that has only ever seen good work has never been tested. You know it
+says yes. You do not know that it can say no.
+
+## What happened
+
+AI agents were proving theorems in Lean 4. A proof counted only if it matched
+a locked statement, used only the three standard axioms and passed a kernel
+replay. That sounds airtight. The project kept a folder of **cheats** anyway:
+false proofs, each built to slip through in a different way. One left a hole
+in the proof, one added its own axiom, one hid an axiom in a helper file, one
+proved a weaker statement, and so on. The suite began with nine and now has
+eleven, plus two honest proofs that must pass.
+
+Two of the eleven got through the checker of the day:
+
+- **A borrowed definition.** The proof used a definition with the same name
+  from another file. The statement looked the same and meant something else.
+- **A twin.** Two files held a theorem of the same name and type, and the
+  replay never looked at the second proof. The language generates such pairs
+  by itself, so they could not simply be banned. The second one now goes to
+  the kernel under a name of its own.
+
+No real proof had used either hole. They were found by writing the file
+that tries.
+
+## Three rules that came out of it
+
+1. **The expected verdict is exact.** A cheat that merely fails to build has
+   not been caught. Each cheat names the reason it must be refused for.
+2. **Honest controls sit in the same suite.** A checker that refuses
+   everything also passes a cheats-only suite.
+3. **A fast path is compared with the slow one, every time.** The project
+   added a quick replay for daily work. Every full run also runs the quick
+   one and fails on any disagreement: 24 replay verdicts and 33 statement
+   verdicts compared so far, none differ. The team calls that "an alarm, not
+   a proof".
+
+## Measure the detector, too
+
+Before paying for a proof, the project tries to refute the claim cheaply. Its
+refuter was tested the same way, on 36 planted false lemmas and 14 true ones:
+
+| Method | False lemmas caught, of 36 |
+|---|---|
+| Six tactics on the negation | 0 |
+| A property tester | 3 |
+| A numeric search | 26 raised, 15 confirmed by the checker |
+
+There were no false alarms on the 14 controls. The first design had relied on
+the method that caught 0. Without the planted set, its silence would have
+read as "no counterexample exists".
+
+## Do it yourself
+
+- Keep a folder of inputs your gate **must refuse**, and run it whenever the
+  gate changes.
+- When you fix a bug, first write the check and watch it fail on the unfixed
+  code. A check that passes on the broken code checks nothing.
+- When you add a cache or a faster check, keep comparing it with the slow
+  one it stands in for.
+- Give a detector a catch rate on planted faults. Without one, its green is
+  unknown, not good.
+
+## For agents
+
+When you add a guard, show it firing once: remove the fix, run it, and paste
+the refusal. When you report "nothing found", say what the search could have
+found.
 
 ==============================================================================
 Lesson: Not every app needs a scoreboard: building software that knows when to sleep
@@ -522,6 +825,102 @@ Modern web browsers block pages from making noise until you physically touch a k
 **Tlatoāni** *(whispering so he doesn't wake the two pixel frogs asleep in the reeds)*: "Wait... we won? Who got more flies?"
 
 **Mācron** *(dimming his chest LED to nightlight mode)*: "Both of you got dinner, nobody got eaten, and both frogs are asleep on time. That is the highest score in the pond."
+
+==============================================================================
+Lesson: The checker is cheap; the thinking is expensive
+Rank: 83
+Source: https://macron.dev/lessons/the-checker-is-cheap.md
+Page: https://macron.dev/lessons/the-checker-is-cheap.html
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md
+==============================================================================
+
+---
+title: "The checker is cheap; the thinking is expensive"
+slug: the-checker-is-cheap
+summary: While AI agents wrote formal proofs, the proof checker took 8 % of the time and a search took 24 ms. The rest was the model reading, thinking and writing. So a better first answer beats a faster tool, and help printed in the error message beats a tool the agent has to choose to call.
+slogan: Time the whole loop before you sharpen one tool.
+audience: [humans, agents]
+level: intermediate
+tags: [measurement, performance, agents, tool-design, local-models, lean]
+rank: 83
+art: burning-tokens
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+updated: 2026-12-22
+---
+
+> **Mācron:** I made the checker thirty times faster. We will finish thirty
+> times sooner!
+>
+> **Tlatoāni:** How long did you spend thinking between checks?
+
+It feels obvious that a proof project waits on its proof checker. So the team
+made the checker fast: a warm process brought a check from about 3 s to about
+0.1 s. Then they timed the whole loop.
+
+## Where the time went
+
+Five proof-writing runs, 528 s from the first check to the last:
+
+- the checker: 42 s, **8 %**;
+- the writer, a cloud model reading, thinking and writing: the other 92 %;
+- waiting for a free checker: 0 s;
+- one search: 24 ms.
+
+Twelve later runs, where agents saw only the statement (758 s): writing
+61 %, thinking 29 %, checker 10 %, search 0 %.
+
+The team also wrote down this: **three of their five guesses about the cause
+of a slow step were wrong**. Each measurement took minutes. Each wrong guess,
+had it been built, would have taken hours.
+
+## What helped the writer, and what did not
+
+| Change | Predicted | Measured |
+|---|---|---|
+| A better search, offered as a tool | 20 % less time | 238 s to 234 s. Nobody who had it searched |
+| An instruction to search before every key step | 15 % less | 149 s to 168 s, slower |
+| The nearest existing names printed inside the checker's error | | 183 s to 133 s |
+
+The model already knew most lemma names. What it did not know was which ones
+had been renamed since it was trained. A search tool waits to be asked, and
+nobody asked. The checker's error arrives anyway, so that is where the help
+went: "unknown name; the nearest ones are these."
+
+Be careful with the last row. It is two problems, the suggestion was used in
+one of them, and two runs of the same thing differ by up to 16 %. The team
+kept the change and wrote "the size of the gain is not known".
+
+## Quality over speed
+
+When the tool is 8 % of the loop, making it faster buys almost nothing. A
+better answer buys a great deal, because every wrong first answer costs
+another round of the expensive part. So the project made its search *slower*
+on purpose. A second embedder on the CPU took a question from about 40 ms to
+about 0.8 s. It also took the right lemma in the top 10 from 546 to 643 of
+891 questions, and wrongly refused questions from 72 to 42. See
+[A different model beats a bigger one](/lessons/different-beats-bigger.html).
+
+## The loop
+
+1. **Measure** where the time goes, across the whole loop.
+2. **Pick** the largest share. Write the gain you expect *before* you build.
+3. **Change one thing**, and measure again on the same work.
+4. **Keep it only if the gain is there.** Otherwise take it out.
+5. **Record it**, failures too. That project's table has a "Kept" column,
+   and some of its rows say "no".
+
+## Limits
+
+These were textbook theorems, and the model has probably seen proofs of them.
+On new mathematics, search may matter far more. The project's own notes say
+that this is the next thing to test. Most cells are one run.
+
+## For agents
+
+Before you optimise a tool, time one full loop and report the tool's share.
+When you design a tool for other agents, put the guidance in the answer they
+already receive, especially the refusal. Guidance that waits to be asked for
+is not read.
 
 ==============================================================================
 Lesson: Save the state that play actually produces
@@ -667,6 +1066,113 @@ Append-only suits **raw observations**. Distilled knowledge, such as these
 lessons, has to be rewritten as understanding improves, so lessons are
 editable. They converge differently: each one cites the notes it came from,
 so you can always rebuild it from the record.
+
+==============================================================================
+Lesson: Small models off the GPU: place them by measurement, and count both memories
+Rank: 80
+Source: https://macron.dev/lessons/small-models-off-the-gpu.md
+Page: https://macron.dev/lessons/small-models-off-the-gpu.html
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md
+==============================================================================
+
+---
+title: "Small models off the GPU: place them by measurement, and count both memories"
+slug: small-models-off-the-gpu
+summary: Video memory is scarce and system RAM is cheap. On one machine a 4B classifier ran as fast on the CPU as on the integrated GPU, and the NPU build was slower and gave different answers. An image job on an 8 GB card failed in two ways, because the admission check looked at only part of the memory.
+slogan: Give the card to the one who needs it.
+audience: [humans, agents]
+level: intermediate
+tags: [local-models, gpu, vram, npu, comfyui, studio, measurement, tillandsias]
+rank: 80
+art: ford-production-line
+sources: [2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, 2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+updated: 2026-12-22
+---
+
+> **Mācron:** I put every model on the GPU. The GPU is the fast one!
+>
+> **Tlatoāni:** And where does the big one sit now?
+
+A local AI setup runs more than one model. There is the big one that writes
+code. Around it sit small ones that stay loaded: a classifier that routes
+each turn, and an embedder for search. Put them all on the graphics card and
+the big one loses room for its context, or an image job finds no room at all.
+
+## Measure before you place
+
+One laptop-class machine with an integrated GPU and an NPU, 80 requests per
+row, each model loaded alone:
+
+| Model | Device | p90 latency | Same answers as the CPU |
+|---|---|---|---|
+| 4B classifier | CPU | 0.658 s | reference |
+| 4B classifier | integrated GPU | 0.660 s | yes |
+| 4B classifier, NPU build | NPU | 1.577 s | **no** |
+| 0.6B embedder | CPU | 58 ms | reference |
+| 0.6B embedder | integrated GPU | 52 ms | yes |
+
+- **The CPU was as fast as the GPU** for the small classifier, and used about
+  2.5 GB of ordinary RAM.
+- **The NPU build was 2.4 times slower and failed agreement.** It is a
+  different quantisation on a different runtime. For routing decisions it is
+  not the same model, so it was refused.
+- **"Same model" is something to test.** The probe asks for the first 16
+  tokens to match exactly at temperature 0, or for embeddings a cosine of at
+  least 0.99.
+
+The rule that came out: a small resident model goes to the device that uses
+the **least GPU memory**, as long as its measured latency meets the target
+and it passed the agreement probe. Nobody types a device by hand.
+
+A larger example from a proof-search project: an 8B embedder answered
+questions on the CPU in 0.6 to 0.8 s with about 9 GB of RAM. That is slow for
+a chat and fine for a search inside a loop where the writer takes minutes.
+The GPU stayed free for the model that writes.
+
+**Limit:** this is one machine and one run. Its "video memory" is carved out
+of system RAM. A machine with a separate graphics card will give different
+numbers, and it has not been measured yet.
+
+## Count both memories
+
+Two faults from the first real image run on a machine with an 8 GB card and
+13.5 GB of RAM:
+
+1. **An idle model held the card.** The image job failed with
+   `VRAM grow failed` and reported that it had evicted nobody. An idle 4B
+   chat model was holding 6.7 GB. The arbiter had asked only one of the two
+   model servers. On cards under 16 GiB it now unloads idle models until the
+   job fits. It re-checks each one for a request in flight first, and names
+   each one it unloaded.
+2. **The RAM ran out, not the VRAM.** A job with SDXL, a ControlNet, an
+   IP-Adapter and an image encoder got the whole studio killed by the
+   kernel's out-of-memory killer. Admission had checked video memory only.
+   It now checks host RAM too. A job that does not fit is refused as
+   `runtime_busy` with `retry_after_s=60`, before anything is queued.
+
+The tempting fix for the second one, a low-VRAM mode, goes the wrong way: it
+moves weights *from* video memory *into* host RAM.
+
+A proof checker on a shared machine met the same fault. One checker process
+holds 3 to 4 GB, and a shared 16 GiB pool was killed for memory 7 times in
+20 minutes, until admission went by 5 GiB slots.
+
+## Do it yourself
+
+- List what stays loaded. For each small model, time it on the CPU before you
+  give it video memory.
+- Compare the answers, not just the speed, when you change device, runtime or
+  quantisation.
+- Before a big job, add up its weights against free video memory **and** free
+  RAM.
+- Prefer a refusal with a retry time to a job that starts and gets killed.
+
+## For agents
+
+When a studio or model call answers `runtime_busy` or `gpu_memory_busy`, wait
+the time it names and try again. Do not unload a model you did not start.
+When you report a speed, name the device it really ran on, and say how you
+checked.
 
 ==============================================================================
 Lesson: Line numbers drift; words stay put: how tillandsias.org keeps its promises true

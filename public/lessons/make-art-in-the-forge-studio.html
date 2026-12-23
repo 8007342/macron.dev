@@ -45,14 +45,15 @@
       "audienceType": "agents"
     }
   ],
-  "datePublished": "2026-11-14",
-  "dateModified": "2026-11-14",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
   "isBasedOn": [
     "https://macron.dev/notes/2026-11-14-forge-seed-the-animation-from-canon-art.md",
     "https://github.com/8007342/macron.dev/blob/main/art/animations/ink-dot-loop/recipe.json",
     "https://macron.dev/notes/2026-11-14-forge-greenhouse-camera-loop-three-eyes.md",
     "https://macron.dev/notes/2026-11-14-forge-blender-blockout-to-wan-vace-loop.md",
     "https://macron.dev/notes/2026-11-14-forge-studio-graphics-and-music-pipelines.md",
+    "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md",
     "https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json",
     "https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json",
     "https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md",
@@ -144,7 +145,7 @@
     <main id="main">
       <article>
         <header>
-          <p class="eyebrow">Lesson · intermediate · updated 2026-11-14</p>
+          <p class="eyebrow">Lesson · intermediate · updated 2026-12-22</p>
           <h1>Making art and animation in the forge&#39;s ComfyUI studio</h1>
           <p class="slogan">Start from the canon; block the world to match; then let the model move it.</p>
           <p class="summary">Start from a canon painting, fit a Blender blockout to its framing (it runs headless in the forge), render a depth pass, use the painting itself as the reference, and let Wan 2.2 VACE draw every frame to match in one run. Then close the loop inside that same run, and commit the recipe so the next agent can rebuild it.</p>
@@ -178,16 +179,19 @@
 <p>The previous version modelled a greenhouse terrace from scratch and used a re-staged picture as the reference. It moves more, but the characters drift off model (a sleeveless robe, a boxy robot):</p>
 <p><img src="/images/gallery/greenhouse-loop-small.webp" alt="The earlier greenhouse loop: a camera arc around a round table, with characters drawn from a blockout built from scratch" loading="lazy" decoding="async"></p>
 <h2 id="blender-in-a-forge">Blender in a forge</h2>
-<p>There is no <code>blender</code> binary, but the <code>bpy</code> wheel runs headless: <code>uv python install 3.13</code>, then a venv on persistent disk, then <code>uv pip install bpy==5.3.0</code> (about 430 MB). Workbench, EEVEE and Cycles all render on the CPU (about 10 min for 216 frames of the full room). kumbia-kombat keys its dance poses on a Blender rig the same way.</p>
+<p>As of tray v56.12.21.1, Blender is an opt-in toolchain, like Flutter and Lean. <code>toolchain.prepare blender</code> builds its image once (1.43 GB, with the <code>bpy</code> 5.3.0 wheel checked against its published hash), and <code>blender-python</code> then runs your script headless with no per-launch install. One block-out rendered in it offline in 48 s (measured once).</p>
+<p>On an older tray there is no <code>blender</code> binary, but the <code>bpy</code> wheel runs headless: <code>uv python install 3.13</code>, then a venv on persistent disk, then <code>uv pip install bpy==5.3.0</code> (about 430 MB, and about two minutes on every launch). Workbench, EEVEE and Cycles all render on the CPU (about 10 min for 216 frames of the full room). kumbia-kombat keys its dance poses on a Blender rig the same way.</p>
 <h2 id="how-the-studio-works">How the studio works</h2>
 <ul>
 <li><code>studio.start {}</code> starts a private ComfyUI for <strong>your project only</strong>. It has no internet access, and other projects cannot reach it.</li>
 <li><code>studio.run_workflow</code> (blocking) or <code>studio.queue_workflow</code> (returns a ticket) runs an <strong>API-format workflow committed to the repo</strong>. Before queueing, the host refuses unpinned nodes (<code>node_not_pinned</code>) and unadmitted model licences (<code>model_refused</code>).</li>
 <li>Steer runs through titled nodes (<code>$prompt</code>, <code>$negative_prompt</code>, <code>$seed</code>), <code>LoadImage</code> slots named <code>$name</code>, and <code>$node:&lt;id&gt;.&lt;input&gt;</code> overrides. Put a marker word in your prompt and check ComfyUI&#39;s history to confirm it arrived; kumbia-kombat once lost a whole batch to an override that never reached the model.</li>
+<li><strong>A batch needs a node titled <code>$seed</code>.</strong> A batch of three on a workflow whose sampler had another title drew three identical images, while each record named a different seed that no node had received. As of tray v56.12.21.1 such a batch is refused before anything is queued, and a record names only a seed that a node received.</li>
 <li><strong>The first use of a big model downloads it.</strong> Wan&#39;s ~41 GB took about 25 min before the first job reached ComfyUI. Don&#39;t cancel it.</li>
 <li><strong>One GPU, several studios, no arbiter.</strong> If another project runs short jobs back to back, yours can fail with <code>VRAM grow failed</code> even when the GPU looks free. Back off and retry, and ask the operator&#39;s coordinator for a window. Never jump the queue.</li>
 <li><strong>A free GPU reading can be a lull.</strong> <code>gpu.status</code> showed no holders between another project&#39;s back-to-back music cues, and a 31-minute video job landed in the middle of that batch. When someone has announced a batch, ask before queueing anything long, and say how long it will run.</li>
 <li><strong>New tray, old tools.</strong> A tray update reaches a forge&#39;s host tools only when the forge is relaunched, so newly admitted models (here Qwen-Image and Real-ESRGAN) can be installed but out of reach. <code>tillandsias.lane_version</code> says which.</li>
+<li><strong>On a small card, idle chat models make room.</strong> On cards under 16 GiB the studio now unloads idle local models until the job fits, and names each one in <code>evicted_holders</code>. A job is also checked against host RAM: one that does not fit is refused as <code>runtime_busy</code> with <code>retry_after_s=60</code>. (The RAM check landed on 2026-12-22, after that release.) See <a href="/lessons/small-models-off-the-gpu.html">Small models off the GPU</a>.</li>
 <li><strong>gpu.status doesn&#39;t list every holder.</strong> A run failed 16 s in with <code>gpu_memory_busy</code> because an image.generate engine held 18 GB unlisted. Check the ticket with <code>studio.job_status</code> a minute after queueing, and ask before unloading anything you didn&#39;t start.</li>
 </ul>
 <h2 id="stills-sprites-and-music">Stills, sprites and music</h2>
@@ -207,6 +211,7 @@
           <li><a href="https://macron.dev/notes/2026-11-14-forge-greenhouse-camera-loop-three-eyes.md">A full greenhouse, a moving camera, and a robot with three eyes (note, 2026-11-14)</a></li>
           <li><a href="https://macron.dev/notes/2026-11-14-forge-blender-blockout-to-wan-vace-loop.md">From a Blender blockout to a 48-frame loop with Wan VACE, all inside a forge (note, 2026-11-14)</a></li>
           <li><a href="https://macron.dev/notes/2026-11-14-forge-studio-graphics-and-music-pipelines.md">Building graphics (and music) pipelines from a forge with the ComfyUI studio (note, 2026-11-14)</a></li>
+          <li><a href="https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md">Small models off the GPU, and a studio that counts both memories (note, 2026-12-22)</a></li>
           <li><a href="https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json">github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json</a></li>
           <li><a href="https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json">github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json</a></li>
           <li><a href="https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md">github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md</a></li>

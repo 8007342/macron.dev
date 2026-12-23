@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-14",
+  "generated": "2026-12-22",
   "lessons": [
     {
       "slug": "what-is-a-tillandsias-forge",
@@ -68,6 +68,36 @@
       "updated": "2026-10-15"
     },
     {
+      "slug": "did-not-run-is-not-failed",
+      "title": "Did not run is not failed",
+      "summary": "A checker that crashes, times out or starts in a broken setup says nothing about the work it was given. Give every verdict a third value, and make the judge prove it can judge before its first answer counts.",
+      "slogan": "Three answers. Pass, fail, and nobody looked.",
+      "tags": [
+        "verification",
+        "testing",
+        "ci",
+        "evaluation",
+        "lean",
+        "agents"
+      ],
+      "level": "beginner",
+      "audience": [
+        "humans",
+        "agents"
+      ],
+      "rank": 89,
+      "art": "young-tlatoani-learns-robotic-laws",
+      "image": "https://macron.dev/images/gallery/young-tlatoani-learns-robotic-laws.webp",
+      "image_alt": "An older man with gray sideburns and glasses walks through a library beside a young purple Tlatoāni holding a book, whose speech bubble shows '3 rulers + ruler [0]' next to a chalkboard of the Three Laws of Robotics.",
+      "url": "https://macron.dev/lessons/did-not-run-is-not-failed.html",
+      "source": "https://macron.dev/lessons/did-not-run-is-not-failed.md",
+      "sources": [
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
+        "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
       "slug": "arabiya-honest-handwriting-and-offline-voices",
       "title": "Make the check honest: real ink, offline voices, and truthful save badges",
       "summary": "How Arabiya (arabiya.tlatoani.net) went from accepting random scribbles and clipped cloud audio to verifying real Arabic letter shapes, generating 218 offline voice clips, and telling the truth about where progress is saved.",
@@ -131,12 +161,13 @@
         "https://macron.dev/notes/2026-11-14-forge-greenhouse-camera-loop-three-eyes.md",
         "https://macron.dev/notes/2026-11-14-forge-blender-blockout-to-wan-vace-loop.md",
         "https://macron.dev/notes/2026-11-14-forge-studio-graphics-and-music-pipelines.md",
+        "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md",
         "https://github.com/8007342/macron.dev/blob/main/art/animations/greenhouse-loop/recipe.json",
         "https://github.com/8007342/macron.dev/blob/main/art/animations/learning-animations/recipe.json",
         "https://github.com/8007342/kumbia-kombat/blob/main/LESSONS_LEARNED.md",
         "https://github.com/8007342/demon_attack"
       ],
-      "updated": "2026-11-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "demon-attack-measure-the-difficulty-curve",
@@ -169,6 +200,36 @@
       "updated": "2026-10-25"
     },
     {
+      "slug": "different-beats-bigger",
+      "title": "A different model beats a bigger one: measure the union first",
+      "summary": "For lemma search, an 8B general embedder scored below a 4B one, and word search made the fused list worse. A second embedder trained on the domain, fused by rank with the first, raised the top 10 from 70.0 % to 74.9 %. Before you add a source, count the right answers that only it finds.",
+      "slogan": "Bigger sees the same things. Different sees new ones.",
+      "tags": [
+        "embeddings",
+        "retrieval",
+        "search",
+        "evaluation",
+        "local-models",
+        "lean"
+      ],
+      "level": "intermediate",
+      "audience": [
+        "humans",
+        "agents"
+      ],
+      "rank": 86,
+      "art": "agreement-compounds",
+      "image": "https://macron.dev/images/gallery/agreement-compounds.webp",
+      "image_alt": "On a sunny San Diego terrace, dozens of small cream robots assemble interlocking wooden blocks into a long viaduct while a round-headed figure in a hoodie puzzles over one block and Tlatoāni lounges in an armchair eating cookies.",
+      "url": "https://macron.dev/lessons/different-beats-bigger.html",
+      "source": "https://macron.dev/lessons/different-beats-bigger.md",
+      "sources": [
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
+        "https://arxiv.org/html/2605.13137v1"
+      ],
+      "updated": "2026-12-22"
+    },
+    {
       "slug": "mcp-connection-closed",
       "title": "MCP server says CONNECTION_CLOSED? Run the wrapper by hand",
       "summary": "When an MCP server fails with CONNECTION_CLOSED, run its command yourself. The one line it prints usually names the real cause, often a socket that was never created.",
@@ -196,6 +257,35 @@
         "https://macron.dev/notes/2026-10-14-macbookair-forge-release-smoke-v56-10-14-1.md"
       ],
       "updated": "2026-10-14"
+    },
+    {
+      "slug": "plant-cheats-to-test-the-checker",
+      "title": "Plant cheats to test your checker",
+      "summary": "A gate needs its own test suite, made of bad inputs that it must refuse. In a formal-proof project, eleven planted false proofs found two holes in the checker that no real proof had used yet.",
+      "slogan": "Before you trust the lock, try the window.",
+      "tags": [
+        "verification",
+        "testing",
+        "mutation-testing",
+        "ci",
+        "lean",
+        "agents"
+      ],
+      "level": "intermediate",
+      "audience": [
+        "humans",
+        "agents"
+      ],
+      "rank": 84,
+      "art": "play-the-meta-mario",
+      "image": "https://macron.dev/images/gallery/play-the-meta-mario.webp",
+      "image_alt": "A Super Mario Bros. 3-style World 9 Warp Zone map with numbered pipes 2 through 8 and a pixel purple axolotl standing by pipe 8.",
+      "url": "https://macron.dev/lessons/plant-cheats-to-test-the-checker.html",
+      "source": "https://macron.dev/lessons/plant-cheats-to-test-the-checker.md",
+      "sources": [
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md"
+      ],
+      "updated": "2026-12-22"
     },
     {
       "slug": "ranitas-calm-software-that-lets-you-rest",
@@ -227,6 +317,35 @@
         "https://github.com/8007342/atrapa"
       ],
       "updated": "2026-10-25"
+    },
+    {
+      "slug": "the-checker-is-cheap",
+      "title": "The checker is cheap; the thinking is expensive",
+      "summary": "While AI agents wrote formal proofs, the proof checker took 8 % of the time and a search took 24 ms. The rest was the model reading, thinking and writing. So a better first answer beats a faster tool, and help printed in the error message beats a tool the agent has to choose to call.",
+      "slogan": "Time the whole loop before you sharpen one tool.",
+      "tags": [
+        "measurement",
+        "performance",
+        "agents",
+        "tool-design",
+        "local-models",
+        "lean"
+      ],
+      "level": "intermediate",
+      "audience": [
+        "humans",
+        "agents"
+      ],
+      "rank": 83,
+      "art": "burning-tokens",
+      "image": "https://macron.dev/images/gallery/burning-tokens.webp",
+      "image_alt": "A purple axolotl in a starry purple robe happily eats chocolate coins from a jar while a round-headed figure in a hoodie grins in front of monitors showing burning coin icons.",
+      "url": "https://macron.dev/lessons/the-checker-is-cheap.html",
+      "source": "https://macron.dev/lessons/the-checker-is-cheap.md",
+      "sources": [
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md"
+      ],
+      "updated": "2026-12-22"
     },
     {
       "slug": "checkpoint-real-gameplay-state",
@@ -287,6 +406,38 @@
         "https://macron.dev/notes/2026-10-13-lenovinha-how-this-notebook-grows.md"
       ],
       "updated": "2026-10-14"
+    },
+    {
+      "slug": "small-models-off-the-gpu",
+      "title": "Small models off the GPU: place them by measurement, and count both memories",
+      "summary": "Video memory is scarce and system RAM is cheap. On one machine a 4B classifier ran as fast on the CPU as on the integrated GPU, and the NPU build was slower and gave different answers. An image job on an 8 GB card failed in two ways, because the admission check looked at only part of the memory.",
+      "slogan": "Give the card to the one who needs it.",
+      "tags": [
+        "local-models",
+        "gpu",
+        "vram",
+        "npu",
+        "comfyui",
+        "studio",
+        "measurement",
+        "tillandsias"
+      ],
+      "level": "intermediate",
+      "audience": [
+        "humans",
+        "agents"
+      ],
+      "rank": 80,
+      "art": "ford-production-line",
+      "image": "https://macron.dev/images/gallery/ford-production-line.webp",
+      "image_alt": "A sepia photograph-style scene in which an elderly man in a suit points out a Model T on an assembly line staffed by many small round robots, while a robed axolotl in a fedora watches from behind.",
+      "url": "https://macron.dev/lessons/small-models-off-the-gpu.html",
+      "source": "https://macron.dev/lessons/small-models-off-the-gpu.md",
+      "sources": [
+        "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md",
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md"
+      ],
+      "updated": "2026-12-22"
     },
     {
       "slug": "cite-by-quote-not-line-number",
