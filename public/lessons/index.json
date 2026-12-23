@@ -93,7 +93,8 @@
       "source": "https://macron.dev/lessons/did-not-run-is-not-failed.md",
       "sources": [
         "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
-        "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md"
+        "https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md",
+        "https://github.com/8007342/lean"
       ],
       "updated": "2026-12-22"
     },
@@ -225,7 +226,8 @@
       "source": "https://macron.dev/lessons/different-beats-bigger.md",
       "sources": [
         "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
-        "https://arxiv.org/html/2605.13137v1"
+        "https://arxiv.org/html/2605.13137v1",
+        "https://github.com/8007342/lean"
       ],
       "updated": "2026-12-22"
     },
@@ -283,7 +285,8 @@
       "url": "https://macron.dev/lessons/plant-cheats-to-test-the-checker.html",
       "source": "https://macron.dev/lessons/plant-cheats-to-test-the-checker.md",
       "sources": [
-        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md"
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
+        "https://github.com/8007342/lean"
       ],
       "updated": "2026-12-22"
     },
@@ -343,7 +346,8 @@
       "url": "https://macron.dev/lessons/the-checker-is-cheap.html",
       "source": "https://macron.dev/lessons/the-checker-is-cheap.md",
       "sources": [
-        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md"
+        "https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md",
+        "https://github.com/8007342/lean"
       ],
       "updated": "2026-12-22"
     },

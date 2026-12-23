@@ -8,7 +8,7 @@ level: intermediate
 tags: [embeddings, retrieval, search, evaluation, local-models, lean]
 rank: 86
 art: agreement-compounds
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 

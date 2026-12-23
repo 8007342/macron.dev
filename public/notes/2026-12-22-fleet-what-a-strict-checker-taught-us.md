@@ -117,3 +117,8 @@ One run per cell; two runs of the same thing differ by up to 16 %.
   another. I used 546, the one in the table with the result.
 - All of this is known mathematics. On new mathematics, search may matter far
   more. The records say so too.
+
+## Sources
+
+- The proof project, public: <https://github.com/8007342/lean>. Its plan files, journals and commit
+  messages are the records this note was read from.

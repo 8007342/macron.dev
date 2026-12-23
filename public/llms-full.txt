@@ -134,7 +134,7 @@ Lesson: Did not run is not failed
 Rank: 89
 Source: https://macron.dev/lessons/did-not-run-is-not-failed.md
 Page: https://macron.dev/lessons/did-not-run-is-not-failed.html
-Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://macron.dev/notes/2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/lean
 ==============================================================================
 
 ---
@@ -147,7 +147,7 @@ level: beginner
 tags: [verification, testing, ci, evaluation, lean, agents]
 rank: 89
 art: young-tlatoani-learns-robotic-laws
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 
@@ -509,7 +509,7 @@ Lesson: A different model beats a bigger one: measure the union first
 Rank: 86
 Source: https://macron.dev/lessons/different-beats-bigger.md
 Page: https://macron.dev/lessons/different-beats-bigger.html
-Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1, https://github.com/8007342/lean
 ==============================================================================
 
 ---
@@ -522,7 +522,7 @@ level: intermediate
 tags: [embeddings, retrieval, search, evaluation, local-models, lean]
 rank: 86
 art: agreement-compounds
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://arxiv.org/html/2605.13137v1, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 
@@ -672,7 +672,7 @@ Lesson: Plant cheats to test your checker
 Rank: 84
 Source: https://macron.dev/lessons/plant-cheats-to-test-the-checker.md
 Page: https://macron.dev/lessons/plant-cheats-to-test-the-checker.html
-Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean
 ==============================================================================
 
 ---
@@ -685,7 +685,7 @@ level: intermediate
 tags: [verification, testing, mutation-testing, ci, lean, agents]
 rank: 84
 art: play-the-meta-mario
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 
@@ -831,7 +831,7 @@ Lesson: The checker is cheap; the thinking is expensive
 Rank: 83
 Source: https://macron.dev/lessons/the-checker-is-cheap.md
 Page: https://macron.dev/lessons/the-checker-is-cheap.html
-Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md
+Distilled from: https://macron.dev/notes/2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean
 ==============================================================================
 
 ---
@@ -844,7 +844,7 @@ level: intermediate
 tags: [measurement, performance, agents, tool-design, local-models, lean]
 rank: 83
 art: burning-tokens
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 

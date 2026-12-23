@@ -8,7 +8,7 @@ level: beginner
 tags: [verification, testing, ci, evaluation, lean, agents]
 rank: 89
 art: young-tlatoani-learns-robotic-laws
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, 2026-12-22-fleet-small-models-off-the-gpu-and-studio-memory.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 
