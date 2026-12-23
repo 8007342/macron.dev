@@ -8,7 +8,7 @@ level: intermediate
 tags: [verification, testing, mutation-testing, ci, lean, agents]
 rank: 84
 art: play-the-meta-mario
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 

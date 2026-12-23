@@ -8,7 +8,7 @@ level: intermediate
 tags: [measurement, performance, agents, tool-design, local-models, lean]
 rank: 83
 art: burning-tokens
-sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md]
+sources: [2026-12-22-fleet-what-a-strict-checker-taught-us.md, https://github.com/8007342/lean]
 updated: 2026-12-22
 ---
 
